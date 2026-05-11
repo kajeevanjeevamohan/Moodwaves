@@ -1,0 +1,63 @@
+import express from "express";
+import bodyParser from "body-parser";
+import dotenv from "dotenv";
+import connectDB from "./config/db.js";
+import { requestLogger } from "./middleware/validate.js";
+
+import songsRoute from "./routes/songs.js";
+import usersRoute from "./routes/users.js";
+import recommendRoute from "./routes/recommend.js";
+import favoritesRoute from "./routes/favorites.js";
+
+// Load environment variables
+dotenv.config();
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+// Connect to MongoDB
+connectDB();
+
+// Middleware
+import cors from "cors";
+app.use(cors());
+app.use(bodyParser.json());
+app.use(requestLogger);
+
+// Home route
+app.get("/", (req, res) => {
+  res.status(200).json({
+    message: "🎵 Welcome to MoodTunes – Mood Based Song Recommendation API",
+    version: "2.0.0",
+    endpoints: {
+      songs:     "GET | POST            /api/songs",
+      song:      "GET | PATCH | DELETE  /api/songs/:id",
+      register:  "POST                  /api/users/register",
+      login:     "POST                  /api/users/login",
+      users:     "GET                   /api/users",
+      recommend: "GET                   /api/recommend/:mood",
+      favorites: "GET | POST | DELETE   /api/favorites",
+    },
+  });
+});
+
+// API Routes
+app.use("/api/songs",     songsRoute);
+app.use("/api/users",     usersRoute);
+app.use("/api/recommend", recommendRoute);
+app.use("/api/favorites", favoritesRoute);
+
+// 404 handler
+app.use((req, res) => {
+  res.status(404).json({ error: `Route "${req.method} ${req.url}" not found.` });
+});
+
+// Global error handler
+app.use((err, req, res, next) => {
+  console.error("❌ Server Error:", err.stack);
+  res.status(500).json({ error: "Internal Server Error" });
+});
+
+app.listen(PORT, () => {
+  console.log(`🎵 MoodTunes server is running on http://localhost:${PORT}`);
+});
