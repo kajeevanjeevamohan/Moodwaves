@@ -36,6 +36,29 @@ const songSchema = new mongoose.Schema(
       min: [1900, "Release year must be after 1900"],
       max: [new Date().getFullYear(), "Release year cannot be in the future"],
     },
+    // Audio file support
+    audioUrl: {
+      type: String,
+      default: null,
+      trim: true,
+    },
+    audioFileName: {
+      type: String,
+      default: null,
+    },
+    audioMimeType: {
+      type: String,
+      default: null,
+    },
+    audioDuration: {
+      type: Number, // duration in seconds
+      default: null,
+    },
+    coverUrl: {
+      type: String,
+      default: null,
+      trim: true,
+    },
   },
   {
     timestamps: true,

@@ -1,14 +1,12 @@
 import express from "express";
 import { addFavorite, getFavorites, removeFavorite } from "../controllers/favorites.js";
+import { verifyToken } from "../middleware/auth.js";
 
 const router = express.Router();
 
-// POST   /api/favorites            - Add a song to favorites
-// GET    /api/favorites/:userId    - Get all favorites for a user
-// DELETE /api/favorites/:id        - Remove a favorite
-
-router.post("/", addFavorite);
-router.get("/:userId", getFavorites);
-router.delete("/:id", removeFavorite);
+// All favorites routes require login
+router.post("/",          verifyToken, addFavorite);
+router.get("/:userId",    verifyToken, getFavorites);
+router.delete("/:id",     verifyToken, removeFavorite);
 
 export default router;

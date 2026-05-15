@@ -1,0 +1,24 @@
+{
+  "name": "moodtunes",
+  "version": "1.0.0",
+  "description": "MoodTunes – Mood Based Song Recommendation System REST API",
+  "license": "ISC",
+  "author": "",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "nodemon index.js",
+    "dev": "node index.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "body-parser": "^1.20.3",
+    "cors": "^2.8.6",
+    "dotenv": "^16.4.5",
+    "express": "^5.2.1",
+    "mongoose": "^8.3.4",
+    "multer": "^1.4.5-lts.1",
+    "nodemon": "^3.1.14",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

@@ -1,2 +1,6 @@
 node_modules/
 .env
+-e 
+# Uploaded audio files
+uploads/audio/*
+!uploads/audio/.gitkeep

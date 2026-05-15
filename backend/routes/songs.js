@@ -1,24 +1,23 @@
 import express from "express";
 import {
-  createSong,
-  getSongs,
-  getSong,
-  updateSong,
-  deleteSong,
+  createSong, getSongs, getSong, updateSong, deleteSong, uploadAudio, deleteAudio,
 } from "../controllers/songs.js";
+import { audioUpload } from "../middleware/upload.js";
+import { verifyToken, verifyAdmin } from "../middleware/auth.js";
 
 const router = express.Router();
 
-// GET    /api/songs        - Get all songs
-// POST   /api/songs        - Add a new song
-// GET    /api/songs/:id    - Get a single song
-// PATCH  /api/songs/:id    - Update a song (partial)
-// DELETE /api/songs/:id    - Delete a song
-
-router.get("/", getSongs);
-router.post("/", createSong);
+// Public
+router.get("/",    getSongs);
 router.get("/:id", getSong);
-router.patch("/:id", updateSong);
-router.delete("/:id", deleteSong);
+
+// Any logged-in user - add and edit
+router.post("/",          verifyToken, audioUpload.single("audio"), createSong);
+router.patch("/:id",      verifyToken, audioUpload.single("audio"), updateSong);
+router.post("/:id/audio", verifyToken, audioUpload.single("audio"), uploadAudio);
+
+// Admin only - delete
+router.delete("/:id",       verifyToken, verifyAdmin, deleteSong);
+router.delete("/:id/audio", verifyToken, verifyAdmin, deleteAudio);
 
 export default router;
